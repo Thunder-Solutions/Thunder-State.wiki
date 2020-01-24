@@ -1,0 +1,28 @@
+Introducing the `actions` property.  Use this to define functions that update your state.  Each action is fed an object containing the state and payload, so you can destructure it like so.
+
+```js
+const state = new State({
+
+  state: {
+    firstName: 'Jon',
+    lastName: 'DeWitt',
+  },
+
+  actions: {
+    changeName({state, payload}) {
+      state.firstName = payload.firstName
+      state.lastName = payload.lastName
+    }
+  }
+
+})
+```
+
+Now, to _dispatch_ the action, use the `dispatchers` property to access a function that correlates to the one you defined.  This one takes a payload as the only argument, we take care of feeding it the state internally.
+
+```js
+state.dispatchers.changeName({
+  firstName: 'George',
+  lastName: 'Washington',
+})
+```
