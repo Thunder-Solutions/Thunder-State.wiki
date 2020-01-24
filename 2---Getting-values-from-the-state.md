@@ -1,4 +1,4 @@
-Now that your state was created, you can get values from it by referencing the `getters` property, which gets set automatically by your initial state.
+Now that your state was created, you can get values from it by referencing the `getters` property, which gets created automatically from your initial state.
 
 ```js
 const state = new State({
