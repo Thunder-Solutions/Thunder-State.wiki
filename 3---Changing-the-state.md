@@ -12,8 +12,8 @@ const state = new State({
     changeName({state, payload}) {
       state.firstName = payload.firstName
       state.lastName = payload.lastName
-    }
-  }
+    },
+  },
 
 })
 ```
