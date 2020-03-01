@@ -25,3 +25,22 @@ state.watchers.firstName(newFirstName => {
   document.querySelector('#fname').textContent = newFirstName
 })
 ```
+
+The same also applies to computed properties.
+
+```js
+...
+
+ computed: {
+    fullName(state) {
+      return `${state.firstName} ${state.lastName}`
+    },
+  },
+
+...
+```
+```js
+state.watchers.fullName(newFullName => {
+  document.querySelector('#name').textContent = newFullName 
+})
+```
