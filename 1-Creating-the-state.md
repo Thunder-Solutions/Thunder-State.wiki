@@ -1,7 +1,13 @@
-To create a state, use the exported constructor with the `new` keyword and pass in a configuration object.  This configuration may take multiple different properties, but to initialize your state, just define an object literal inside the `state` property.
+To create a state, use the exported constructor with the `new` keyword and pass in a configuration object.  This configuration may take multiple different properties, but to initialize your state, just define two properties: `name` and `state`.
+
+The `name` property labels this instance and differentiates it from other states created by this same constructor.  This is useful if you want to adopt a pattern using multiple smaller states with more specific concerns, instead of a single global state.
+
+The `state` property should be initialized as an object literal.  This represents the actual structure of the state, and it supports nested objects for more complex data.
 
 ```js
 const state = new State({
+
+  name: 'Demo',
 
   state: {
     user: {
