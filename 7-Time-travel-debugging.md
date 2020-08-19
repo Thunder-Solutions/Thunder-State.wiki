@@ -1,27 +1,5 @@
-A big benefit to redux is its time travel debugging, so we can't have a good state management solution without that.  Enable time travel by defining the `debugVariable` property.
+**COMING SOON:** Time travel developer tools will be available soon on the Chrome webstore, and will soon support other browsers as well.
 
-**NOTE:** This property should not be used in production.
+A big benefit to redux is its time travel debugging, so we can't have a good state management solution without that.  All you have to do is install "Thunder-State: Extension" on your browser, and then you will be able to click around in your action history and watch the state highlight the mutations.  Since the REAL state is being changed, your UI will also reflect the same changes.  You can even choose which state to preview, if you've introduced multiple smaller states in your code.
 
-The debugVariable allows you to access the state at the global scope, so things like the browser's JavaScript console can temporarily make use of it to test the state.  Setting it to "state" adds the variable `state` to the global scope and allows you to run `state.timeTravel(-2)` live in the browser, and log the result.
-
-```js
-const state = new State({
-
-  debugVariable: 'state',
-
-  state: {
-    firstName: 'Jon',
-    lastName: 'DeWitt',
-  },
-
-  actions: {
-    changeName({state, payload}) {
-      state.firstName = payload.firstName
-      state.lastName = payload.lastName
-    },
-  },
-
-})
-```
-
-The `timeTravel()` method takes one argument: a positive or negative number.  This represents how many actions to travel forward or backward through the state's history, (or "future.")  The return value is always the entire state.
+![Screenshot of Thunder State: Extension](https://ibb.co/61CR0XN)
