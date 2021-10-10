@@ -3,6 +3,8 @@ Now that your state was created, you can get values from it by referencing the `
 ```js
 const state = new State({
 
+  name: 'Demo',
+
   state: {
     firstName: 'Jon',
     lastName: 'DeWitt',
