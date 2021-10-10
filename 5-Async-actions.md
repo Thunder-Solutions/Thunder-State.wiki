@@ -31,7 +31,10 @@ Now, actions dispatched after this one will not be fired until the previous acti
 
 Alternatively, you may define a second parameter, which is a "done" function you can run when the asynchronous behavior is finished.  This was inspired by Jest's approach to asynchronous tests.
 
+NOTE: If it is defined as a parameter, new actions dispatched after this one will NOT fire unless it is called.  Be careful not to define it without calling it, or else your state will get hung up waiting for something that will never happen.
+
 ```js
+// CAREFUL: The done function is NOT part of the destructuring.
 changeName({state}, done) {
   fetch('/newPerson').then(r => r.json()).then(person => {
     state.firstName = person.firstName
