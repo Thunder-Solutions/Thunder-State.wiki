@@ -20,11 +20,13 @@ const state = new State({
 })
 ```
 
-Now, to _dispatch_ the action, use the `dispatchers` property to access a function that correlates to the one you defined.  This one takes a payload as the only argument, we take care of feeding it the state internally.
+Now, to _dispatch_ the action, use the `dispatchers` property to access a function that correlates to the action you defined.  This one takes a payload as the only argument, we take care of feeding it the state internally.
 
 ```js
-state.dispatchers.changeName({
+const payload = {
   firstName: 'George',
   lastName: 'Washington',
-})
+}
+
+state.dispatchers.changeName(payload)
 ```
