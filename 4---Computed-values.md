@@ -3,6 +3,8 @@ The `computed` property allows you to add dynamic values to your state.  Define 
 ```js
 const state = new State({
 
+  name: 'Demo',
+
   state: {
     firstName: 'Jon',
     lastName: 'DeWitt',
