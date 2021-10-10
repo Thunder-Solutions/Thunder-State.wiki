@@ -11,6 +11,8 @@ const state = new State({
   },
 
   actions: {
+
+    // NOTE: Use destructuring to get the state and payload
     changeName({state, payload}) {
       state.firstName = payload.firstName
       state.lastName = payload.lastName
