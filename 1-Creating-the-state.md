@@ -1,4 +1,4 @@
-To create a state, instantiate the `State` class with the `new` keyword - or call the `createState` factory function - and pass in a configuration object.  This configuration may take multiple different properties, but to initialize your state, just define two properties: `name` and `state`.
+To create a state, instantiate the `State` class with the `new` keyword - or call the `createState()` factory function - and pass in a configuration object.  This configuration may take multiple different properties, but to initialize your state, just define two properties: `name` and `state`.
 
 The `name` property labels this instance and differentiates it from other states created by this same constructor.  This is useful if you want to adopt a pattern using multiple smaller states with more specific concerns, instead of a single global state.
 
