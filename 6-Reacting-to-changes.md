@@ -3,6 +3,8 @@ Say we want to react to changes on a particular property in the state...
 ```js
 const state = new State({
 
+  name: 'Demo',
+
   state: {
     firstName: 'Jon',
     lastName: 'DeWitt',
