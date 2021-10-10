@@ -11,6 +11,8 @@ const state = new State({
   },
 
   computed: {
+
+    // CAREFUL: the state is NOT destructured here
     fullName(state) {
       return `${state.firstName} ${state.lastName}`
     },
