@@ -3,6 +3,8 @@ Introducing the `actions` property.  Use this to define functions that update yo
 ```js
 const state = new State({
 
+  name: 'Demo',
+
   state: {
     firstName: 'Jon',
     lastName: 'DeWitt',
