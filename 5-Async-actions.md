@@ -5,6 +5,8 @@ Remember, you may do this by returning a [Promise](https://developer.mozilla.org
 ```js
 const state = new State({
 
+  name: 'Demo',
+
   state: {
     firstName: 'Jon',
     lastName: 'DeWitt',
