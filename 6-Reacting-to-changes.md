@@ -43,7 +43,7 @@ The same also applies to computed properties.
 ...
 ```
 ```js
-state.watchers.fullName((newFirstName, destroy) => {
+state.watchers.fullName((newFullName, destroy) => {
   document.querySelector('#name').textContent = newFullName
   destroy() // removes this watcher so it will no longer react to changes
 })
