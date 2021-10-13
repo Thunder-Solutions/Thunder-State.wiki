@@ -20,8 +20,17 @@ const state = new State({
 
 })
 ```
+>NOTE: If your computed values depend on other computed values, they must be defined in order. E.g., if the `total` depends on `subtotal`, then `subtotal` must be defined before `total`.
+>```js
+>subtotal(state) {
+>  return state.products.reduce((total, {price}) => total += price, 0)
+>}
+>total(state) {
+>  return state.subtotal + state.tax
+>}
+>```
 
-Get these computed values the same way you get the normal values from the state - the `getters` property.  Even though you defined a function, this getter will be a regular property just like all the others.
+You can "get" these computed values the same way you get the normal values from the state - the `getters` property.  Even though you defined a function, this getter will be a regular property just like all the others.
 ```js
 console.log(state.getters.fullName) // 'Jon DeWitt'
 ```
