@@ -48,3 +48,12 @@ state.watchers.fullName((newFullName, destroy) => {
   destroy() // removes this watcher so it will no longer react to changes
 })
 ```
+As of version 0.3.0, you are now able to destroy watchers from outside the callbacks as well.  This is especially helpful in cases where you require cleanup, such as with React's `useEffect` hook.  Each watcher function now has an extra property called `destroy`, which takes the callback to be removed as an argument.
+```js
+const watchFullName = newFullName => {
+  document.querySelector('#name').textContent = newFullName
+}
+state.watchers.fullName(watchFullName) // begins reacting to changes
+state.watchers.fullName.destroy(watchFullName) // removes this watcher so it will no longer react to changes
+```
+Beware of a small caveat when doing this.  Because actions are always asynchronous by nature, `destroy` is also asynchronous to avoid interfering with the event loop that's already been set in motion.  To enable workarounds, `destroy` returns a promise so you may `await` or chain `then` methods.
