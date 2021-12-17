@@ -1,1 +1,1 @@
-Welcome to the simple-state wiki!
+Welcome to the Thunder-State wiki!
